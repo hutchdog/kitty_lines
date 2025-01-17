@@ -1,5 +1,7 @@
 using System;
+using System.Dynamic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 namespace Code
 {
@@ -8,6 +10,10 @@ namespace Code
         public Vector2 fieldSize;
 
         public GameObject cellPrefab;
+
+        public Tilemap tilemap;
+
+        public Grid grid;
         
         private void Awake()
         {
@@ -32,6 +38,19 @@ namespace Code
 
                     var cellView = cellElement.GetComponent<CellView>();
                     cellView.SetDark((startIndex + x) % 2 == 0);
+                }
+            }
+
+            if (tilemap)
+            {
+                var newTile = ScriptableObject.CreateInstance<Tile>();
+                newTile.gameObject = cellPrefab;
+                
+                tilemap.SetTile(Vector3Int.zero, newTile);
+
+                if (tilemap.layoutGrid)
+                {
+                    grid = tilemap.layoutGrid;
                 }
             }
         }
